@@ -1,0 +1,62 @@
+[project]
+name = "merc"
+version = "0.1.0"
+description = "Mirror's Edge Runtime Core (MERC) developer CLI"
+readme = "README.md"
+authors = [
+    { name = "Connor Francey", email = "connorfranceydev@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "angr>=10.0.7",
+    "capstone>=5.0.9",
+    "click>=8.5.1",
+    "flask>=3.1.3",
+    "gputil>=1.4.0",
+    "loguru>=0.7.3",
+    "miasm>=0.1.5",
+    "orjson>=3.13.0",
+    "prompt-toolkit>=3.0.53",
+    "psutil>=7.2.2",
+    "pymeow>=1.0.1",
+    "pyqt6>=6.12.1",
+    "questionary>=2.1.1",
+    "rich>=15.0.0",
+    "sarge>=0.1.8",
+    "sqlalchemy>=2.1.9",
+    "zstandard>=0.25.0",
+]
+
+[project.scripts]
+merc = "merc:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "merc"
+module-root = "tools"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["tools"]
+
+[tool.ruff]
+src = ["tools", "tests/python"]
+line-length = 100
+
+[tool.mypy]
+mypy_path = "tools"
+packages = ["merc"]
+
+[dependency-groups]
+dev = [
+    "isort>=9.0.2",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-benchmark>=5.3.1",
+    "pytest-click>=2.0.0",
+    "pytest-qt>=4.5.0",
+    "ruff>=0.17.6",
+]

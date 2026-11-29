@@ -1,0 +1,47 @@
+[project]
+name = "MERC"
+version = "0.1.0"
+repository = "https://github.com/connorfrancey/merc"
+tree = "https://github.com/connorfrancey/merc/tree/main"
+
+[tutorials]
+dir = "docs"
+assets = [
+    "docs/assets/*",
+]
+
+[[external-libs]]
+pattern = "MirageHook"
+repository = "https://github.com/connorfrancey/MirageHook"
+
+[[external-libs]]
+pattern = "UnrealLib"
+repository = "https://github.com/connorfrancey/UnrealLib"
+
+[[sources]]
+name = "MERC"
+dir = "include"
+include = [
+    "MERC/**/*.hpp",
+    "MERC/**/*.h",
+]
+exclude = [
+    "MERC/export.h",
+]
+
+[ignore]
+patterns-name = [
+    "^__",
+    "^detail$",
+]
+patterns-full = [
+    "^merc::detail",
+]
+
+[cmake]
+infer-args-from = "src/merc.cpp"
+config-args = [
+    "-G", "Ninja",
+    "-DMERC_BUILD_TESTS=OFF",
+    "-DMERC_BUILD_DOCS=OFF",
+]
